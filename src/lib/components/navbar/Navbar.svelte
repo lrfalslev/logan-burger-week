@@ -1,7 +1,7 @@
 <script lang="ts">
     import MobileNav from "./MobileNav.svelte";
     import DesktopNav from "./DesktopNav.svelte";
-      
+    
     const navLinks: { title: string; href: string; }[] = [
         {
             title: "Home",
