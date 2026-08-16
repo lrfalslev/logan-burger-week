@@ -11,3 +11,30 @@ export type WithoutChild<T> = T extends { child?: any } ? Omit<T, "child"> : T;
 export type WithoutChildren<T> = T extends { children?: any } ? Omit<T, "children"> : T;
 export type WithoutChildrenOrChild<T> = WithoutChildren<WithoutChild<T>>;
 export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & { ref?: U | null };
+
+export function formatDateRange(
+	startDateString: string,
+	endDateString: string
+) {
+	const startDate = new Date(`${startDateString}T00:00:00`);
+	const endDate = new Date(`${endDateString}T00:00:00`);
+
+	const getYearNumber = (date: Date) => date.getFullYear();
+
+	const getMonthString = (date: Date, locale = 'en-US') =>
+		new Intl.DateTimeFormat(locale, {
+			month: 'long'
+		}).format(date);
+
+	const getDayNumber = (date: Date) => date.getDate();
+
+	const sameMonth =
+		startDate.getMonth() === endDate.getMonth() &&
+		startDate.getFullYear() === endDate.getFullYear();
+
+	if (sameMonth) {
+		return `${getMonthString(startDate)} ${getDayNumber(startDate)} - ${getDayNumber(endDate)}, ${getYearNumber(startDate)}`;
+	}
+
+	return `${getMonthString(startDate)} ${getDayNumber(startDate)} - ${getMonthString(endDate)} ${getDayNumber(endDate)}, ${getYearNumber(startDate)}`;
+}

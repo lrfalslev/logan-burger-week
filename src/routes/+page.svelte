@@ -1,6 +1,15 @@
 <script lang="ts">
     import { page } from '$app/state';
-    import { EVENT_RANGE_STRING } from '$lib/constants';
+	import { formatDateRange } from '$lib/utils';
+	import type { PageData } from './$types';
+	export let data: PageData;
+
+	const event = data.events[0];
+
+	const eventDateRange = formatDateRange(
+		event.startDate,
+		event.endDate
+	);
 </script>
 
 <section class="flex h-full w-full md:w-2/3 lg:px-20">
@@ -19,7 +28,7 @@
                 Logan Burger Week
             </h1>
             <p class="inline-block text-xl md:text-4xl font-semibold text-yellow-500 mb-8 bg-accent px-8 border border-yellow-500 border-2" style="transform: rotate(-3deg)">
-                {EVENT_RANGE_STRING}
+                {eventDateRange}
             </p>
             <h1 class="text-xl md:text-4xl mb-4 tracking-tighter font-semibold">
                 One Week. Endless Burgers.

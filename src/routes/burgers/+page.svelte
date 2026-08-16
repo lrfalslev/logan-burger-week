@@ -1,41 +1,20 @@
 
 <script lang="ts">
+	import type { PageData } from './$types';
     import Card, { type BurgerCardProps } from "./components/Card.svelte";
+	export let data: PageData;
 
-    const burgerProps: BurgerCardProps[] = [
-        {
-            restaurantName: "Zim's Cafe",
-            restaurantLocation: "215 West Main St",
-            burgerName: "Zimento Cheeseburger",
-            burgerDescription: "A ¼-lb. pound patty topped with pimento cheese, pickled jalapeno, and fried onion straws.",
-            address: "215 West Main St, Logan, UT",
+    let burgerProps: BurgerCardProps[] = [];
+    data.restaurants.forEach(restaurant => {
+        burgerProps.push({
+            restaurantName: restaurant.restaurant_name,
+            restaurantLocation: restaurant.address,
+            burgerName: restaurant.burger_name,
+            burgerDescription: restaurant.description,
+            address: restaurant.address,
             imageUrl: "https://placehold.co/400"
-        },
-        {
-            restaurantName: "Wild Eggs",
-            restaurantLocation: "1925 Justice Dr.",
-            burgerName: "Morning Moo",
-            burgerDescription: "2 smash burgers and American cheese paired with a fried hash brown casserole, candied bacon, egg your way, and maple aioli.",
-            address: "1925 Justice Dr., Logan, UT",
-            imageUrl: "https://placehold.co/400"
-        },
-        {
-            restaurantName: "Tolly Ho",
-            restaurantLocation: "350 Foreman Ave.",
-            burgerName: "The Big Easy Ho",
-            burgerDescription: "Our signature ¼-lb. Ho burger gets the full New Orleans treatment! Thin-sliced grilled prosciutto and mortadella, melty provolone and fontina, topped with a bold olive tapenade.",
-            address: "350 Foreman Ave., Logan, UT",
-            imageUrl: "https://placehold.co/400"
-        },
-        {
-            restaurantName: "Stella's Deli",
-            restaurantLocation: "1143 Jefferson St.",
-            burgerName: "The Veggie Hot Brown Burger",
-            burgerDescription: "The vegetarian version of the Hot Brown Burger features a house made lentil patty with grilled tomatoes, grilled veggies, and white cheddar Mornay sauce.",
-            address: "1143 Jefferson St., Logan, UT",
-            imageUrl: "https://placehold.co/400"
-        }
-    ];
+        })
+    });
 </script>
 
 <div class="h-full overflow-y-auto p-3 md:pb-8">

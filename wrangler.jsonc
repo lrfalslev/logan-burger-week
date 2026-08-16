@@ -8,5 +8,13 @@
     },
     "observability": {
         "enabled": true
-    }
+    },
+    "d1_databases": [
+        {
+			"binding": "DB",
+			"database_name": "burger-week",
+			"database_id": "95f234e5-bc19-47f9-9833-8dcd6c43ebd7",
+			"preview_database_id": "DB" // Required for Pages local development
+		}
+	]
 }

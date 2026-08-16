@@ -15,7 +15,6 @@
     import * as Tooltip from "$lib/components/ui/tooltip/index.js";
     import { CompassIcon } from "@lucide/svelte";
     import { Skeleton } from "$lib/components/ui/skeleton/index.js";
-    import { slide } from "svelte/transition";
 
     export let props: BurgerCardProps;
 
